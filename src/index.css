@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#FFF9F2] text-[#1A2A3A] font-sans overflow-x-hidden;
+    background-image: radial-gradient(#F3B73818 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
+
+/* Custom Embroidery Stitch Utilities */
+.stitch-border {
+  border: 2px dashed #E21A63;
+  border-radius: 12px;
+}
+
+.stitch-border-warm {
+  border: 2px dashed #D46345;
+  border-radius: 12px;
+}
+
+.stitch-border-gold {
+  border: 2px dashed #FFAA1D;
+  border-radius: 12px;
+}
+
+/* Scalloped edge styling */
+.scallop-bottom {
+  mask-image: radial-gradient(circle 10px at bottom, transparent 95%, black 100%);
+  mask-size: 20px 20px;
+  mask-repeat: repeat-x;
+  mask-position: bottom;
+}
+
+/* Handcrafted textured background */
+.bg-kantha-pattern {
+  background-color: #FFF9F2;
+  background-image: repeating-linear-gradient(45deg, #F85A8108 0, #F85A8108 1px, transparent 0, transparent 50%);
+  background-size: 16px 16px;
+}
+
+/* Subtle, Elegant Scrollbar (No loud pink vertical strip) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #E0D3C1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C2593F;
+}
+
+/* Hide scrollbar for category pills on horizontal scroll */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
