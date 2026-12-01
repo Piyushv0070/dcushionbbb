@@ -22,7 +22,7 @@ const FAQS: FAQItem[] = [
   },
   {
     question: 'Can I order custom sizes for bedsheets or odd-sized cushions?',
-    answer: 'Absolutely! Since our pieces are hand-stitched by craftswomen, we happily customize dimensions. Ping us on WhatsApp (+91 98765 43210) with your mattress height (e.g. 8-inch, 10-inch) or cushion dimensions (e.g. 14x20 lumbar or 24x24 floor cushions).'
+    answer: 'Absolutely! Since our pieces are hand-stitched by craftswomen, we happily customize dimensions. Ping us on WhatsApp (+91 9956394143) with your mattress height (e.g. 8-inch, 10-inch) or cushion dimensions (e.g. 14x20 lumbar or 24x24 floor cushions).'
   },
   {
     question: 'How long does dispatch and delivery take?',

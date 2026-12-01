@@ -6,7 +6,7 @@ export const AnnouncementBar: React.FC = () => {
   return (
     <div className="bg-gradient-to-r from-artisan-rani via-artisan-pink to-artisan-mango text-white text-xs font-semibold py-2 px-4 border-b border-black/10 shadow-xs relative overflow-hidden select-none">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-        
+
         {/* Left Coupon Highlight (Always Single Line) */}
         <div className="flex items-center gap-2 whitespace-nowrap shrink-0">
           <Sparkles className="w-3.5 h-3.5 text-yellow-200 fill-yellow-200 animate-pulse" />
@@ -37,7 +37,7 @@ export const AnnouncementBar: React.FC = () => {
             className="flex items-center gap-1.5 bg-black/20 hover:bg-black/30 px-3 py-1 rounded-full text-[11px] font-bold text-white transition-colors border border-white/20 shadow-2xs"
           >
             <Phone className="w-3 h-3 text-emerald-300 fill-emerald-300" />
-            <span>WhatsApp: +91 98765 43210</span>
+            <span>WhatsApp: +91 9956394143</span>
           </a>
         </div>
 

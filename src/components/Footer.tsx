@@ -87,7 +87,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory }) => {
                 className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-full text-xs font-bold transition shadow-md"
               >
                 <MessageCircle className="w-4 h-4 fill-white" />
-                <span>WhatsApp Official Support: +91 98765 43210</span>
+                <span>WhatsApp Official Support: +91 9956394143</span>
               </a>
             </div>
           </div>

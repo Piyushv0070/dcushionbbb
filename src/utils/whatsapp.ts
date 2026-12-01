@@ -1,6 +1,6 @@
 import { CartItem, Product, CustomerOrderDetails } from '../types';
 
-export const WHATSAPP_PHONE_NUMBER = '919876543210'; // Brand Official WhatsApp Support
+export const WHATSAPP_PHONE_NUMBER = '919956394143'; // Brand Official WhatsApp Support
 export const BRAND_NAME = 'Embroide X Cushion';
 
 /**

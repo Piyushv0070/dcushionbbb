@@ -222,7 +222,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="w-full flex items-center justify-center gap-2 bg-emerald-600 text-white py-2.5 rounded-xl font-bold text-xs shadow-md"
             >
               <MessageCircle className="w-4 h-4 fill-white" />
-              <span>Direct WhatsApp Ordering (+91 98765 43210)</span>
+              <span>Direct WhatsApp Ordering (+91 9956394143)</span>
             </a>
           </div>
         </div>
