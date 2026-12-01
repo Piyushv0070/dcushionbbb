@@ -1,21 +1,21 @@
 import React, { useState, useEffect } from 'react';
-import { AnnouncementBar } from './components/AnnouncementBar';
-import { Navbar } from './components/Navbar';
-import { HeroSection } from './components/HeroSection';
-import { CraftMarquee } from './components/CraftMarquee';
-import { StitchDivider } from './components/StitchDivider';
-import { CategoriesGrid } from './components/CategoriesGrid';
-import { ProductCatalog } from './components/ProductCatalog';
-import { CustomDesignStudio } from './components/CustomDesignStudio';
-import { CustomerReviews } from './components/CustomerReviews';
-import { InstagramVideoWall } from './components/InstagramVideoWall';
-import { FAQSection } from './components/FAQSection';
-import { Footer } from './components/Footer';
-import { CartDrawer } from './components/CartDrawer';
-import { ProductQuickView } from './components/ProductQuickView';
-import { WishlistModal } from './components/WishlistModal';
-import { CheckoutModal } from './components/CheckoutModal';
-import { WhatsAppWidget } from './components/WhatsAppWidget';
+import { AnnouncementBar, Navbar, Footer } from './components/layout';
+import { CraftMarquee, StitchDivider, WhatsAppWidget } from './components/common';
+import {
+  HeroSection,
+  CategoriesGrid,
+  CustomDesignStudio,
+  CustomerReviews,
+  InstagramVideoWall,
+  FAQSection
+} from './components/sections';
+import {
+  ProductCatalog,
+  CartDrawer,
+  ProductQuickView,
+  WishlistModal,
+  CheckoutModal
+} from './components/shop';
 import { PRODUCTS, COUPONS } from './data/products';
 import { CategoryType, Product, CartItem } from './types';
 
@@ -33,7 +33,7 @@ export const App: React.FC = () => {
     // Default sample item matching the user screenshot
     return [
       {
-        product: PRODUCTS[0], // Kachcha Aam Signature Ruffle Sofa Slipcover
+        product: PRODUCTS[0], // Embroide X Signature Ruffle Sofa Slipcover
         selectedSize: '4 Seater',
         selectedStyle: 'Only Seat',
         selectedHandrest: 'Not Required',

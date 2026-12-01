@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronDown, HelpCircle, MessageCircle } from 'lucide-react';
-import { WHATSAPP_PHONE_NUMBER } from '../utils/whatsapp';
+import { WHATSAPP_PHONE_NUMBER } from '../../utils/whatsapp';
 
 interface FAQItem {
   question: string;

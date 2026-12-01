@@ -1,7 +1,7 @@
 import React from 'react';
 import { X, Trash2, ShoppingBag, Heart, MessageCircle } from 'lucide-react';
-import { Product } from '../types';
-import { formatINR, generateSingleProductWhatsAppUrl } from '../utils/whatsapp';
+import { Product } from '../../types';
+import { formatINR, generateSingleProductWhatsAppUrl } from '../../utils/whatsapp';
 
 interface WishlistModalProps {
   isOpen: boolean;

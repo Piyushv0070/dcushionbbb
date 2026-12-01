@@ -1,8 +1,8 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { ShoppingBag, Heart, Search, Menu, X, MessageCircle, Sparkles, ArrowRight } from 'lucide-react';
-import { CategoryType, Product } from '../types';
-import { WHATSAPP_PHONE_NUMBER, formatINR } from '../utils/whatsapp';
-import { matchesProductSearch } from '../utils/search';
+import { CategoryType, Product } from '../../types';
+import { WHATSAPP_PHONE_NUMBER, formatINR } from '../../utils/whatsapp';
+import { matchesProductSearch } from '../../utils/search';
 
 interface NavbarProps {
   cartCount: number;

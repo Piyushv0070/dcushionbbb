@@ -1,6 +1,6 @@
 import React from 'react';
 import { Sparkles, HeartHandshake, Truck, Phone } from 'lucide-react';
-import { WHATSAPP_PHONE_NUMBER } from '../utils/whatsapp';
+import { WHATSAPP_PHONE_NUMBER } from '../../utils/whatsapp';
 
 export const AnnouncementBar: React.FC = () => {
   return (

@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
 import { X, ShieldCheck, CheckCircle2, CreditCard, MessageCircle, ArrowLeft, Printer, Sparkles, AlertCircle } from 'lucide-react';
-import { CartItem, CustomerOrderDetails } from '../types';
-import { formatINR, generateCartCheckoutWhatsAppUrl } from '../utils/whatsapp';
-import { initiateRazorpayPayment, isRazorpayLoaded } from '../utils/razorpay';
+import { CartItem, CustomerOrderDetails } from '../../types';
+import { formatINR, generateCartCheckoutWhatsAppUrl } from '../../utils/whatsapp';
+import { initiateRazorpayPayment, isRazorpayLoaded } from '../../utils/razorpay';
 
 interface CheckoutModalProps {
   isOpen: boolean;

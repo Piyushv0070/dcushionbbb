@@ -12,7 +12,7 @@ import {
   Copy,
   RotateCcw
 } from 'lucide-react';
-import { WHATSAPP_PHONE_NUMBER } from '../utils/whatsapp';
+import { WHATSAPP_PHONE_NUMBER } from '../../utils/whatsapp';
 
 type CustomProductKind =
   | 'Sofa Cover'

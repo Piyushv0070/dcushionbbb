@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { MessageCircle, X, Send, Sparkles } from 'lucide-react';
-import { WHATSAPP_PHONE_NUMBER } from '../utils/whatsapp';
+import { WHATSAPP_PHONE_NUMBER } from '../../utils/whatsapp';
 
 export const WhatsAppWidget: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);

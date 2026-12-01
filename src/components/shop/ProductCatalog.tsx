@@ -1,8 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import { SlidersHorizontal, RotateCcw, Sparkles, Search, X } from 'lucide-react';
-import { CategoryType, Product } from '../types';
+import { CategoryType, Product } from '../../types';
 import { ProductCard } from './ProductCard';
-import { matchesProductSearch } from '../utils/search';
+import { matchesProductSearch } from '../../utils/search';
 
 interface ProductCatalogProps {
   products: Product[];

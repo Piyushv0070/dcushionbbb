@@ -11,14 +11,14 @@ import {
   VolumeX,
   Pause
 } from 'lucide-react';
-import { Product } from '../types';
+import { Product } from '../../types';
 import {
   INSTAGRAM_HANDLE,
   INSTAGRAM_PROFILE_URL,
   INSTAGRAM_REELS,
   InstagramReelItem
-} from '../data/instagramReels';
-import { formatINR } from '../utils/whatsapp';
+} from '../../data/instagramReels';
+import { formatINR } from '../../utils/whatsapp';
 
 interface InstagramVideoWallProps {
   products: Product[];

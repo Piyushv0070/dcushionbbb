@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, MessageCircle, ArrowRight, CheckCircle2 } from 'lucide-react';
-import { CategoryType } from '../types';
-import { WHATSAPP_PHONE_NUMBER } from '../utils/whatsapp';
+import { CategoryType } from '../../types';
+import { WHATSAPP_PHONE_NUMBER } from '../../utils/whatsapp';
 
 interface HeroSectionProps {
   onSelectCategory: (cat: CategoryType) => void;

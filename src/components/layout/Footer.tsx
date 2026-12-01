@@ -1,8 +1,8 @@
 import React from 'react';
 import { MessageCircle, Heart, ShieldCheck, Truck, Send, Instagram } from 'lucide-react';
-import { CategoryType } from '../types';
-import { WHATSAPP_PHONE_NUMBER } from '../utils/whatsapp';
-import { INSTAGRAM_PROFILE_URL, INSTAGRAM_HANDLE } from '../data/instagramReels';
+import { CategoryType } from '../../types';
+import { WHATSAPP_PHONE_NUMBER } from '../../utils/whatsapp';
+import { INSTAGRAM_PROFILE_URL, INSTAGRAM_HANDLE } from '../../data/instagramReels';
 
 interface FooterProps {
   onSelectCategory: (cat: CategoryType) => void;

@@ -1,8 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Heart, MessageCircle, Eye, ShoppingBag, Star, Sparkles, Sliders } from 'lucide-react';
-import { Product } from '../types';
-import { formatINR, generateSingleProductWhatsAppUrl } from '../utils/whatsapp';
+import { Product } from '../../types';
+import { formatINR, generateSingleProductWhatsAppUrl } from '../../utils/whatsapp';
 
 interface ProductCardProps {
   product: Product;

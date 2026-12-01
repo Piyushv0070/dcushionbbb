@@ -1,6 +1,6 @@
 import React from 'react';
 import { Star, CheckCircle, Quote } from 'lucide-react';
-import { TESTIMONIALS } from '../data/artisan';
+import { TESTIMONIALS } from '../../data/reviews';
 
 export const CustomerReviews: React.FC = () => {
   return (

@@ -1,8 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import { X, Star, ShoppingBag, MessageCircle, Heart, Check, Sparkles, ShieldCheck, Truck, Plus, Minus } from 'lucide-react';
-import { Product } from '../types';
-import { formatINR, generateSingleProductWhatsAppUrl } from '../utils/whatsapp';
-import { calculateConfiguredPrice, SOFA_SIZES, SOFA_STYLES, SOFA_HANDRESTS, BEDSHEET_SIZES, BEDSHEET_STYLES, BEDSHEET_PILLOW_OPTIONS } from '../utils/pricing';
+import { Product } from '../../types';
+import { formatINR, generateSingleProductWhatsAppUrl } from '../../utils/whatsapp';
+import { calculateConfiguredPrice, SOFA_SIZES, SOFA_STYLES, SOFA_HANDRESTS, BEDSHEET_SIZES, BEDSHEET_STYLES, BEDSHEET_PILLOW_OPTIONS } from '../../utils/pricing';
 
 interface ProductQuickViewProps {
   product: Product | null;

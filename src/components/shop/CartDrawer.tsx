@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { X, Trash2, Plus, Minus, ShoppingBag, ArrowRight, Tag, Check } from 'lucide-react';
-import { CartItem } from '../types';
-import { formatINR, generateCartCheckoutWhatsAppUrl } from '../utils/whatsapp';
-import { COUPONS } from '../data/products';
+import { CartItem } from '../../types';
+import { formatINR, generateCartCheckoutWhatsAppUrl } from '../../utils/whatsapp';
+import { COUPONS } from '../../data/products';
 
 interface CartDrawerProps {
   isOpen: boolean;

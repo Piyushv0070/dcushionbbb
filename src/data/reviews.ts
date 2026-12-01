@@ -61,36 +61,3 @@ export const TESTIMONIALS: Review[] = [
     userImage: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=200&auto=format&fit=crop'
   }
 ];
-
-export const ARTISAN_STORIES = [
-  {
-    id: 'art-1',
-    name: 'Kamla Devi',
-    location: 'Barmer, Thar Desert (Rajasthan)',
-    craft: 'Aari & Appliqué Stitching',
-    experience: '22 Years of Craftsmanship',
-    image: 'https://images.unsplash.com/photo-1509099836639-18ba1795216d?q=80&w=600&auto=format&fit=crop',
-    quote: 'Every cushion cover carries our laughter and stories from the desert afternoons. When you place it in your city home, a piece of our Thar sunshine lives with you.',
-    impact: 'Supports her daughters’ university college education'
-  },
-  {
-    id: 'art-2',
-    name: 'Shabana & Razia',
-    location: 'Kakori, Lucknow (UP)',
-    craft: 'Chikankari Shadow Work',
-    experience: '3rd Generation Artisans',
-    image: 'https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?q=80&w=600&auto=format&fit=crop',
-    quote: 'Chikankari is not just embroidery; it is patience. One single ruffle cushion takes three days of focused needle rhythm under morning natural light.',
-    impact: 'Employs 16 women in her village self-help cluster'
-  },
-  {
-    id: 'art-3',
-    name: 'Protima Bibi',
-    location: 'Bolpur, Shantiniketan (West Bengal)',
-    craft: 'Bengal Kantha Running Stitch',
-    experience: '18 Years of Heritage Stitching',
-    image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&auto=format&fit=crop',
-    quote: 'Our grandmothers taught us to stitch quilts out of love. Today, Embroide X Cushion lets us share this love with homes all across India.',
-    impact: 'Provides clean drinking water filter units for 40 artisan families'
-  }
-];
