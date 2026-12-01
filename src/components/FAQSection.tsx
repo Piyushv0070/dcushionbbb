@@ -66,7 +66,9 @@ export const FAQSection: React.FC = () => {
             return (
               <div
                 key={index}
-                className="bg-white rounded-2xl border border-artisan-sand overflow-hidden transition shadow-2xs"
+                className={`artisan-card rounded-2xl overflow-hidden transition ${
+                  isOpen ? 'ring-1 ring-artisan-terracotta/40' : ''
+                }`}
               >
                 <button
                   onClick={() => toggleFAQ(index)}

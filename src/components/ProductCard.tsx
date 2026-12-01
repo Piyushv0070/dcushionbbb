@@ -61,7 +61,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       whileHover={{ y: -6 }}
       transition={{ duration: 0.35 }}
       onClick={() => onQuickView(product)}
-      className="group cursor-pointer rounded-2xl bg-white border border-artisan-sand p-3.5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative overflow-hidden"
+      className="group cursor-pointer rounded-3xl artisan-card p-3.5 hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative overflow-hidden"
     >
       {/* Product Image Frame */}
       <div className="relative aspect-square rounded-xl overflow-hidden bg-artisan-sand mb-3">
@@ -149,8 +149,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       <div className="flex-1 flex flex-col justify-between space-y-2">
         <div>
           {/* Craft Technique Badge */}
-          <div className="flex items-center justify-between text-[11px] text-artisan-terracotta font-semibold mb-1">
-            <span className="truncate">{product.craftTechnique.split('with')[0]}</span>
+          <div className="flex items-center justify-between text-[11px] font-semibold mb-1.5 gap-2">
+            <span className="truncate fabric-tag px-2 py-0.5 rounded-full text-[10px] font-bold">
+              🪡 {product.craftTechnique.split('with')[0]}
+            </span>
             <div className="flex items-center gap-0.5 text-amber-500 font-bold">
               <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
               <span>{product.rating}</span>

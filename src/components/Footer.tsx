@@ -16,7 +16,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory }) => {
   };
 
   return (
-    <footer className="bg-artisan-navy text-white pt-16 pb-12 border-t-4 border-artisan-rani">
+    <footer className="bg-[#231915] text-white pt-14 pb-12 border-t-4 border-dashed border-artisan-mango relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Top 3 Guarantees Bar */}

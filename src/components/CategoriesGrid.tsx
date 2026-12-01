@@ -87,7 +87,7 @@ export const CategoriesGrid: React.FC<CategoriesGridProps> = ({ onSelectCategory
   };
 
   return (
-    <section className="py-12 bg-white/60 border-y border-artisan-sand">
+    <section className="py-12 bg-block-print border-y border-dashed border-artisan-clay/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -114,7 +114,7 @@ export const CategoriesGrid: React.FC<CategoriesGridProps> = ({ onSelectCategory
               transition={{ delay: index * 0.08, duration: 0.4 }}
               whileHover={{ y: -6 }}
               onClick={() => handleCategoryClick(item.id)}
-              className="group cursor-pointer rounded-3xl bg-white border border-artisan-sand p-3.5 shadow-sm hover:shadow-xl transition-all duration-300 relative overflow-hidden flex flex-col justify-between"
+              className="group cursor-pointer rounded-3xl artisan-card-stitched p-4 hover:shadow-xl transition-all duration-300 relative overflow-hidden flex flex-col justify-between"
             >
               {/* Image Frame */}
               <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-artisan-sand mb-3">

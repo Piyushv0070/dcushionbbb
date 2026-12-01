@@ -4,26 +4,94 @@
 
 @layer base {
   body {
-    @apply bg-[#FFF9F2] text-[#1A2A3A] font-sans overflow-x-hidden;
-    background-image: radial-gradient(#F3B73818 1px, transparent 1px);
-    background-size: 24px 24px;
+    @apply bg-[#FBF4EA] text-[#1E242B] font-sans overflow-x-hidden;
+    /* Subtle unbleached khadi cotton cross-weave texture */
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        rgba(194, 89, 63, 0.025) 0px,
+        rgba(194, 89, 63, 0.025) 1px,
+        transparent 1px,
+        transparent 6px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        rgba(243, 183, 56, 0.03) 0px,
+        rgba(243, 183, 56, 0.03) 1px,
+        transparent 1px,
+        transparent 6px
+      );
   }
 }
 
 /* Custom Embroidery Stitch Utilities */
 .stitch-border {
   border: 2px dashed #E21A63;
-  border-radius: 12px;
+  border-radius: 14px;
 }
 
 .stitch-border-warm {
-  border: 2px dashed #D46345;
-  border-radius: 12px;
+  border: 2px dashed rgba(212, 99, 69, 0.55);
+  border-radius: 16px;
 }
 
 .stitch-border-gold {
   border: 2px dashed #FFAA1D;
-  border-radius: 12px;
+  border-radius: 14px;
+}
+
+/* Handcrafted woven card with subtle inset running-stitch frame */
+.artisan-card {
+  background-color: #FFFDF8;
+  border: 1px solid #EBDCCB;
+  box-shadow: 0 6px 22px -10px rgba(139, 75, 47, 0.14);
+  position: relative;
+}
+
+.artisan-card-stitched {
+  background-color: #FFFDF8;
+  border: 1px solid #EBDCCB;
+  outline: 1.5px dashed rgba(212, 99, 69, 0.28);
+  outline-offset: -7px;
+  box-shadow: 0 8px 24px -12px rgba(139, 75, 47, 0.16);
+}
+
+/* Woven cotton fabric tag pill */
+.fabric-tag {
+  background-color: #FFF4E4;
+  border: 1px dashed rgba(194, 89, 63, 0.45);
+  color: #8E3B25;
+}
+
+/* Subtle Jaipur block-print inspired pattern */
+.bg-block-print {
+  background-color: #FAF0E2;
+  background-image:
+    radial-gradient(rgba(194, 89, 63, 0.11) 1.5px, transparent 1.5px),
+    radial-gradient(rgba(95, 141, 118, 0.1) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Handcrafted textured background */
+.bg-kantha-pattern {
+  background-color: #FFF9F2;
+  background-image: repeating-linear-gradient(
+    45deg,
+    #F85A8108 0,
+    #F85A8108 1px,
+    transparent 0,
+    transparent 50%
+  );
+  background-size: 16px 16px;
+}
+
+/* Wooden embroidery hoop seal */
+.embroidery-hoop {
+  border: 4px solid #A46B49;
+  box-shadow:
+    inset 0 0 0 2px #F7EFE4,
+    0 10px 20px -5px rgba(92, 52, 31, 0.35);
 }
 
 /* Scalloped edge styling */
@@ -34,14 +102,7 @@
   mask-position: bottom;
 }
 
-/* Handcrafted textured background */
-.bg-kantha-pattern {
-  background-color: #FFF9F2;
-  background-image: repeating-linear-gradient(45deg, #F85A8108 0, #F85A8108 1px, transparent 0, transparent 50%);
-  background-size: 16px 16px;
-}
-
-/* Subtle, Elegant Scrollbar (No loud pink vertical strip) */
+/* Subtle, Elegant Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -50,7 +111,7 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #E0D3C1;
+  background: #DFCBB5;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {

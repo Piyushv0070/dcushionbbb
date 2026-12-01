@@ -4,7 +4,7 @@ import { TESTIMONIALS } from '../data/artisan';
 
 export const CustomerReviews: React.FC = () => {
   return (
-    <section className="py-16 bg-white border-b border-artisan-sand">
+    <section className="py-16 bg-kantha-pattern border-b border-dashed border-artisan-clay/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
@@ -28,7 +28,7 @@ export const CustomerReviews: React.FC = () => {
           {TESTIMONIALS.map((review) => (
             <div
               key={review.id}
-              className="bg-artisan-cream p-5 rounded-3xl border border-artisan-sand shadow-2xs hover:shadow-md transition flex flex-col justify-between"
+              className="artisan-card-stitched p-5 rounded-3xl hover:shadow-md transition flex flex-col justify-between"
             >
               <div className="space-y-3">
                 

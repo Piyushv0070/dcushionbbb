@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { AnnouncementBar } from './components/AnnouncementBar';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { CraftMarquee } from './components/CraftMarquee';
+import { StitchDivider } from './components/StitchDivider';
 import { CategoriesGrid } from './components/CategoriesGrid';
 import { ProductCatalog } from './components/ProductCatalog';
 import { CustomDesignStudio } from './components/CustomDesignStudio';
@@ -225,7 +227,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFF9F2] text-[#1A2A3A]">
+    <div className="min-h-screen flex flex-col bg-transparent text-[#1E242B]">
       
       {/* 1. Announcement Bar */}
       <AnnouncementBar />
@@ -256,8 +258,13 @@ export const App: React.FC = () => {
           onExploreClick={scrollToCatalog}
         />
 
+        {/* Woven Craft Heritage Marquee */}
+        <CraftMarquee />
+
         {/* 4. Category Grid (5 Main Categories) */}
         <CategoriesGrid onSelectCategory={setActiveCategory} />
+
+        <StitchDivider label="Handcrafted Small-Batch Boutique" />
 
         {/* 5. Product Catalog & Filter Boutique */}
         <ProductCatalog

@@ -240,7 +240,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectCategory, onEx
               transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
               className="absolute -top-5 -right-3 sm:-top-8 sm:-right-6 w-20 h-20 sm:w-24 sm:h-24 z-20 pointer-events-none"
             >
-              <div className="w-full h-full rounded-full bg-artisan-mango text-white flex items-center justify-center p-2 text-center text-[9px] font-black uppercase tracking-tighter shadow-lg border-2 border-white">
+              <div className="w-full h-full rounded-full bg-artisan-mango text-white flex items-center justify-center p-2 text-center text-[9px] font-black uppercase tracking-tighter embroidery-hoop">
                 <span className="leading-tight">100% Handcrafted • Pure Cotton •</span>
               </div>
             </motion.div>
@@ -252,7 +252,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectCategory, onEx
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.94, y: -15 }}
                 transition={{ duration: 0.45, ease: 'easeOut' }}
-                className="relative rounded-3xl p-3 bg-white shadow-2xl border-4 border-white overflow-hidden group"
+                className="relative rounded-3xl p-3.5 artisan-card-stitched shadow-2xl overflow-hidden group"
               >
                 <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-artisan-sand">
                   <img
@@ -318,10 +318,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectCategory, onEx
       </div>
 
       <div className="w-full mt-10 flex items-center justify-center">
-        <div className="flex items-center gap-3 text-artisan-clay/40 font-mono text-xs">
-          <span>————— 🪡 —————</span>
+        <div className="flex items-center gap-3 px-4 py-1.5 rounded-full bg-[#FFFDF8] border border-dashed border-artisan-clay/40 shadow-2xs">
+          <span className="text-artisan-clay/60 text-xs">🪡</span>
           <span className="font-handwriting text-lg text-artisan-terracotta font-bold">hand-stitched with love in rural Bharat</span>
-          <span>————— 🪡 —————</span>
+          <span className="text-artisan-clay/60 text-xs">🧵</span>
         </div>
       </div>
 
