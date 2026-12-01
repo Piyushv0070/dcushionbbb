@@ -6,6 +6,7 @@ import { CategoriesGrid } from './components/CategoriesGrid';
 import { ProductCatalog } from './components/ProductCatalog';
 import { CustomDesignStudio } from './components/CustomDesignStudio';
 import { CustomerReviews } from './components/CustomerReviews';
+import { InstagramVideoWall } from './components/InstagramVideoWall';
 import { FAQSection } from './components/FAQSection';
 import { Footer } from './components/Footer';
 import { CartDrawer } from './components/CartDrawer';
@@ -277,7 +278,13 @@ export const App: React.FC = () => {
         {/* 7. Customer Reviews & Dopamine Decor Photos */}
         <CustomerReviews />
 
-        {/* 8. FAQs */}
+        {/* 8. Join Us on Instagram — Product Video Wall */}
+        <InstagramVideoWall
+          products={PRODUCTS}
+          onQuickView={(p) => setQuickViewProduct(p)}
+        />
+
+        {/* 9. FAQs */}
         <FAQSection />
       </main>
 

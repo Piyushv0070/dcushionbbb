@@ -1,7 +1,8 @@
 import React from 'react';
-import { MessageCircle, Heart, ShieldCheck, Truck, Send } from 'lucide-react';
+import { MessageCircle, Heart, ShieldCheck, Truck, Send, Instagram } from 'lucide-react';
 import { CategoryType } from '../types';
 import { WHATSAPP_PHONE_NUMBER } from '../utils/whatsapp';
+import { INSTAGRAM_PROFILE_URL, INSTAGRAM_HANDLE } from '../data/instagramReels';
 
 interface FooterProps {
   onSelectCategory: (cat: CategoryType) => void;
@@ -69,7 +70,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory }) => {
               At Embroide X Cushion, we celebrate soulful Indian craftsmanship — bringing handcrafted warmth, oversized wool pompoms, Bengal Kantha stitches, and Lucknowi chikankari directly from skilled rural craftswomen to your joyful home.
             </p>
 
-            <div className="pt-2">
+            <div className="pt-2 flex flex-wrap gap-2.5">
               <a
                 href={`https://wa.me/${WHATSAPP_PHONE_NUMBER}?text=${encodeURIComponent('Hello! I would like to know more about Embroide X Cushion.')}`}
                 target="_blank"
@@ -77,7 +78,17 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory }) => {
                 className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-full text-xs font-bold transition shadow-md"
               >
                 <MessageCircle className="w-4 h-4 fill-white" />
-                <span>WhatsApp Official Support: +91 9956394143</span>
+                <span>WhatsApp: +91 9956394143</span>
+              </a>
+
+              <a
+                href={INSTAGRAM_PROFILE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-gradient-to-r from-[#833AB4] via-[#E1306C] to-[#F77737] hover:opacity-95 text-white px-4 py-2 rounded-full text-xs font-bold transition shadow-md"
+              >
+                <Instagram className="w-4 h-4" />
+                <span>Instagram ({INSTAGRAM_HANDLE})</span>
               </a>
             </div>
           </div>
