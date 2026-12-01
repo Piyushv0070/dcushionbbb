@@ -6,7 +6,7 @@ import { WHATSAPP_PHONE_NUMBER } from '../../utils/whatsapp';
 
 interface HeroSectionProps {
   onSelectCategory: (cat: CategoryType) => void;
-  onExploreClick: () => void;
+  onExploreClick: (cat?: CategoryType) => void;
 }
 
 interface HeroSlide {
@@ -118,7 +118,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectCategory, onEx
                 key={s.id}
                 onClick={() => {
                   setActiveSlideIndex(idx);
-                  onSelectCategory(s.category);
                 }}
                 className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap shrink-0 ${
                   activeSlideIndex === idx
@@ -194,8 +193,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectCategory, onEx
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-4">
               <button
                 onClick={() => {
-                  onSelectCategory(slide.category);
-                  onExploreClick();
+                  onExploreClick(slide.category);
                 }}
                 className="w-full sm:w-auto flex items-center justify-center gap-2.5 bg-black hover:bg-neutral-800 text-white px-8 py-3.5 rounded-full font-bold text-sm sm:text-base shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all"
               >
@@ -238,7 +236,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectCategory, onEx
             <motion.div
               animate={{ rotate: 360 }}
               transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
-              className="absolute -top-5 -right-3 sm:-top-8 sm:-right-6 w-20 h-20 sm:w-24 sm:h-24 z-20 pointer-events-none"
+              className="absolute -top-4 right-1 sm:-top-8 sm:-right-6 w-16 h-16 sm:w-24 sm:h-24 z-20 pointer-events-none"
             >
               <div className="w-full h-full rounded-full bg-artisan-mango text-white flex items-center justify-center p-2 text-center text-[9px] font-black uppercase tracking-tighter embroidery-hoop">
                 <span className="leading-tight">100% Handcrafted • Pure Cotton •</span>
@@ -291,7 +289,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectCategory, onEx
                       key={thumb.id}
                       onClick={() => {
                         setActiveSlideIndex(idx);
-                        onSelectCategory(thumb.category);
                       }}
                       className={`relative rounded-xl overflow-hidden aspect-[4/3] border-2 transition-all ${
                         activeSlideIndex === idx

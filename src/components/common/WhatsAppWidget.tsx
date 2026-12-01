@@ -22,11 +22,11 @@ export const WhatsAppWidget: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-40">
+    <div className="fixed bottom-16 md:bottom-6 right-4 sm:right-8 z-40">
       
       {/* Floating Chat Popup Card */}
       {isOpen && (
-        <div className="mb-3 w-80 sm:w-88 bg-white rounded-3xl shadow-2xl border border-artisan-sand overflow-hidden animate-fadeIn">
+        <div className="mb-3 w-[calc(100vw-2.5rem)] max-w-xs sm:w-88 sm:max-w-sm bg-white rounded-3xl shadow-2xl border border-artisan-sand overflow-hidden animate-fadeIn">
           
           {/* Card Header */}
           <div className="bg-gradient-to-r from-emerald-600 to-teal-700 text-white p-4 flex items-center justify-between">

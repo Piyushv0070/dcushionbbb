@@ -1,33 +1,44 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
-import { ShoppingBag, Heart, Search, Menu, X, MessageCircle, Sparkles, ArrowRight } from 'lucide-react';
+import { ShoppingBag, Heart, Search, Menu, X, MessageCircle, Sparkles, ArrowRight, Home } from 'lucide-react';
 import { CategoryType, Product } from '../../types';
+import { PageKind } from '../../hooks/useAppNavigation';
 import { WHATSAPP_PHONE_NUMBER, formatINR } from '../../utils/whatsapp';
 import { matchesProductSearch } from '../../utils/search';
 
 interface NavbarProps {
   cartCount: number;
   wishlistCount: number;
+  currentPage: PageKind;
   activeCategory: CategoryType;
+  onNavigateHome: () => void;
   onSelectCategory: (cat: CategoryType) => void;
+  onNavigateCustomize: () => void;
+  onNavigateReels: () => void;
   onOpenCart: () => void;
   onOpenWishlist: () => void;
   searchQuery: string;
   onSearchChange: (query: string) => void;
+  onSearchSubmit: (query: string) => void;
   products: Product[];
-  onQuickView: (product: Product) => void;
+  onSelectProduct: (product: Product) => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   cartCount,
   wishlistCount,
+  currentPage,
   activeCategory,
+  onNavigateHome,
   onSelectCategory,
+  onNavigateCustomize,
+  onNavigateReels,
   onOpenCart,
   onOpenWishlist,
   searchQuery,
   onSearchChange,
+  onSearchSubmit,
   products,
-  onQuickView
+  onSelectProduct
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showSearchInput, setShowSearchInput] = useState(false);
@@ -49,68 +60,62 @@ export const Navbar: React.FC<NavbarProps> = ({
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const scrollToSearchResults = () => {
-    onSelectCategory('all');
+  const handleSubmitSearch = () => {
     setIsSearchDropdownOpen(false);
-    document.getElementById('catalog-section')?.scrollIntoView({ behavior: 'smooth' });
+    onSearchSubmit(searchQuery);
   };
 
   const categories: { label: string; value: CategoryType; icon: string }[] = [
     { label: 'All Creations', value: 'all', icon: '✨' },
     { label: 'Sofa Covers', value: 'sofa-cover', icon: '🛋️' },
     { label: 'Cushion Covers', value: 'cushion', icon: '🌸' },
-    { label: 'Handcrafted Bedsheets', value: 'bedsheet', icon: '🛏️' },
-    { label: 'Table Covers & Runners', value: 'table-cover', icon: '🍽️' },
-    { label: 'Fridge & Appliance Covers', value: 'fridge-cover', icon: '🧊' }
+    { label: 'Bedsheets', value: 'bedsheet', icon: '🛏️' },
+    { label: 'Table Covers', value: 'table-cover', icon: '🍽️' },
+    { label: 'Fridge Covers', value: 'fridge-cover', icon: '🧊' }
   ];
 
   const handleNavClick = (cat: CategoryType) => {
-    onSelectCategory(cat);
     setMobileMenuOpen(false);
-    // Smooth scroll to catalog section
-    const catalogEl = document.getElementById('catalog-section');
-    if (catalogEl) {
-      catalogEl.scrollIntoView({ behavior: 'smooth' });
-    }
+    onSelectCategory(cat);
   };
 
   return (
     <header className="sticky top-0 z-40 bg-white shadow-xs border-b border-artisan-sand/80 transition-all select-none">
       
-      {/* Top Tier: Logo & Core Actions (Height: 72px) */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-[72px] gap-4">
+      {/* Top Tier: Logo & Core Actions */}
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 sm:h-[72px] gap-2 sm:gap-4">
           
           {/* Mobile menu trigger */}
-          <div className="flex items-center md:hidden">
+          <div className="flex items-center md:hidden shrink-0">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl text-artisan-navy hover:bg-artisan-sand/60 transition"
+              className="p-1.5 sm:p-2 rounded-xl text-artisan-navy hover:bg-artisan-sand/60 transition"
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5 text-artisan-rani" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
 
-          {/* Brand Logo (Always single-line, shrink-0, crisp margins) */}
-          <div className="flex items-center shrink-0">
+          {/* Brand Logo (Responsive sizing so it never overflows 320px screens) */}
+          <div className="flex items-center shrink-0 min-w-0">
             <button
               onClick={() => {
-                onSelectCategory('all');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                setMobileMenuOpen(false);
+                onNavigateHome();
               }}
-              className="text-left group flex items-center gap-3 shrink-0"
+              className="text-left group flex items-center gap-2 sm:gap-3 shrink-0"
             >
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-artisan-rani via-artisan-pink to-artisan-mango flex items-center justify-center text-white shadow-md shadow-pink-200/50 group-hover:rotate-6 transition-transform shrink-0">
-                <span className="text-xl">🧵</span>
+              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-artisan-rani via-artisan-pink to-artisan-mango flex items-center justify-center text-white shadow-md shadow-pink-200/50 group-hover:rotate-6 transition-transform shrink-0">
+                <span className="text-base sm:text-xl">🧵</span>
               </div>
               <div className="shrink-0">
-                <div className="flex items-center gap-1.5 whitespace-nowrap">
-                  <span className="font-serif font-black text-xl sm:text-2xl tracking-tight text-artisan-navy group-hover:text-artisan-rani transition-colors">
-                    Embroide <span className="text-artisan-rani font-handwriting text-2xl sm:text-3xl font-bold">X</span> Cushion
+                <div className="flex items-center gap-1 whitespace-nowrap">
+                  <span className="font-serif font-black text-base sm:text-xl md:text-2xl tracking-tight text-artisan-navy group-hover:text-artisan-rani transition-colors">
+                    Embroide <span className="text-artisan-rani font-handwriting text-lg sm:text-2xl md:text-3xl font-bold">X</span> Cushion
                   </span>
                 </div>
-                <p className="text-[9px] sm:text-[10px] tracking-wider font-semibold uppercase text-artisan-terracotta flex items-center gap-1.5 whitespace-nowrap">
+                <p className="hidden sm:flex text-[9px] sm:text-[10px] tracking-wider font-semibold uppercase text-artisan-terracotta items-center gap-1.5 whitespace-nowrap">
                   <span>Handcrafted Dopamine Decor</span>
                   <span className="inline-block w-1 h-1 rounded-full bg-artisan-mango"></span>
                   <span>Small Batches</span>
@@ -120,50 +125,63 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* Right Action Icons: Search, WhatsApp Direct, Wishlist, Bag */}
-          <div className="flex items-center space-x-2 sm:space-x-3 shrink-0 ml-auto">
+          <div className="flex items-center space-x-1 sm:space-x-3 shrink-0 ml-auto">
             
-            {/* Search Input / Expandable Bar with Live Results Dropdown */}
+            {/* Search Input (Inline expandable on sm+, toggle button on mobile) */}
             <div className="relative" ref={searchContainerRef}>
               {showSearchInput ? (
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    scrollToSearchResults();
-                  }}
-                  className="flex items-center bg-artisan-sand/60 rounded-full px-3 py-1.5 border border-artisan-mango/50 shadow-2xs"
-                >
-                  <Search className="w-3.5 h-3.5 text-artisan-clay mr-2 shrink-0" />
-                  <input
-                    type="text"
-                    placeholder="Search cushions, bedsheets, sofa..."
-                    value={searchQuery}
-                    onFocus={() => setIsSearchDropdownOpen(true)}
-                    onChange={(e) => {
-                      onSearchChange(e.target.value);
-                      setIsSearchDropdownOpen(true);
+                <>
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      handleSubmitSearch();
                     }}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Escape') {
-                        setIsSearchDropdownOpen(false);
+                    className="hidden sm:flex items-center bg-artisan-sand/60 rounded-full px-3 py-1.5 border border-artisan-mango/50 shadow-2xs"
+                  >
+                    <Search className="w-3.5 h-3.5 text-artisan-clay mr-2 shrink-0" />
+                    <input
+                      type="text"
+                      placeholder="Search cushions, bedsheets, sofa..."
+                      value={searchQuery}
+                      onFocus={() => setIsSearchDropdownOpen(true)}
+                      onChange={(e) => {
+                        onSearchChange(e.target.value);
+                        setIsSearchDropdownOpen(true);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Escape') {
+                          setIsSearchDropdownOpen(false);
+                          setShowSearchInput(false);
+                        }
+                      }}
+                      autoFocus
+                      className="bg-transparent text-xs text-artisan-navy focus:outline-none w-44 md:w-56 placeholder-artisan-clay/60"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
                         setShowSearchInput(false);
-                      }
-                    }}
-                    autoFocus
-                    className="bg-transparent text-xs text-artisan-navy focus:outline-none w-36 sm:w-56 placeholder-artisan-clay/60"
-                  />
+                        setIsSearchDropdownOpen(false);
+                        onSearchChange('');
+                      }}
+                      className="text-artisan-clay hover:text-artisan-navy text-xs ml-1"
+                      aria-label="Close search"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </form>
                   <button
                     type="button"
                     onClick={() => {
                       setShowSearchInput(false);
                       setIsSearchDropdownOpen(false);
-                      onSearchChange('');
                     }}
-                    className="text-artisan-clay hover:text-artisan-navy text-xs ml-1"
+                    className="sm:hidden p-2 rounded-full bg-artisan-sand/70 text-artisan-rani transition"
                     aria-label="Close search"
                   >
-                    <X className="w-3.5 h-3.5" />
+                    <X className="w-4 h-4" />
                   </button>
-                </form>
+                </>
               ) : (
                 <button
                   type="button"
@@ -171,25 +189,25 @@ export const Navbar: React.FC<NavbarProps> = ({
                     setShowSearchInput(true);
                     setIsSearchDropdownOpen(true);
                   }}
-                  className="p-2.5 rounded-full hover:bg-artisan-sand/60 text-artisan-navy transition"
+                  className="p-2 sm:p-2.5 rounded-full hover:bg-artisan-sand/60 text-artisan-navy transition"
                   title="Search items"
                 >
                   <Search className="w-4 h-4" />
                 </button>
               )}
 
-              {/* Live Search Results Dropdown */}
+              {/* Live Search Results Dropdown (Full width on mobile, anchored right on sm+) */}
               {showSearchInput && isSearchDropdownOpen && searchQuery.trim().length > 0 && (
-                <div className="absolute right-0 mt-2 w-72 sm:w-96 bg-white rounded-2xl shadow-2xl border border-artisan-sand overflow-hidden z-50">
+                <div className="fixed sm:absolute left-4 right-4 sm:left-auto sm:right-0 top-[118px] sm:top-auto sm:mt-2 sm:w-96 bg-white rounded-2xl shadow-2xl border border-artisan-sand overflow-hidden z-50">
                   <div className="px-3.5 py-2 bg-artisan-cream border-b border-artisan-sand flex items-center justify-between text-[11px] font-bold text-artisan-navy">
                     <span>Matching Creations ({searchResults.length})</span>
                     {searchResults.length > 0 && (
                       <button
                         type="button"
-                        onClick={scrollToSearchResults}
+                        onClick={handleSubmitSearch}
                         className="text-artisan-rani hover:underline flex items-center gap-1"
                       >
-                        <span>View in catalog</span>
+                        <span>View in shop</span>
                         <ArrowRight className="w-3 h-3" />
                       </button>
                     )}
@@ -202,7 +220,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           key={prod.id}
                           type="button"
                           onClick={() => {
-                            onQuickView(prod);
+                            onSelectProduct(prod);
                             setIsSearchDropdownOpen(false);
                           }}
                           className="w-full text-left p-2.5 hover:bg-artisan-cream/80 transition flex items-center gap-3"
@@ -235,7 +253,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         type="button"
                         onClick={() => {
                           setIsSearchDropdownOpen(false);
-                          document.getElementById('custom-design-section')?.scrollIntoView({ behavior: 'smooth' });
+                          onNavigateCustomize();
                         }}
                         className="text-[11px] font-bold text-artisan-rani hover:underline"
                       >
@@ -289,33 +307,101 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
-      {/* Bottom Tier: Category Navigation Bar (Never Wraps, Elegant Pill Spacing) */}
+      {/* Mobile Full-Width Expandable Search Bar Row */}
+      {showSearchInput && (
+        <div className="sm:hidden border-t border-artisan-sand/60 bg-artisan-cream px-3 py-2">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              handleSubmitSearch();
+            }}
+            className="flex items-center bg-white rounded-full px-3 py-1.5 border border-artisan-mango/50 shadow-2xs"
+          >
+            <Search className="w-3.5 h-3.5 text-artisan-clay mr-2 shrink-0" />
+            <input
+              type="text"
+              placeholder="Search cushions, bedsheets, sofa covers..."
+              value={searchQuery}
+              onFocus={() => setIsSearchDropdownOpen(true)}
+              onChange={(e) => {
+                onSearchChange(e.target.value);
+                setIsSearchDropdownOpen(true);
+              }}
+              autoFocus
+              className="flex-1 bg-transparent text-xs text-artisan-navy focus:outline-none placeholder-artisan-clay/60"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => onSearchChange('')}
+                className="text-artisan-clay hover:text-artisan-navy text-xs ml-1"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </form>
+        </div>
+      )}
+
+      {/* Bottom Tier: Page & Category Navigation Bar */}
       <div className="border-t border-artisan-sand/60 bg-[#FFFDF9]/95 backdrop-blur-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav className="flex items-center justify-start md:justify-center space-x-1.5 sm:space-x-2 py-2 overflow-x-auto scrollbar-none">
-            {categories.map((cat) => (
-              <button
-                key={cat.value}
-                onClick={() => handleNavClick(cat.value)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
-                  activeCategory === cat.value
-                    ? 'bg-artisan-rani text-white shadow-2xs'
-                    : 'text-artisan-navy hover:bg-artisan-sand/70 hover:text-artisan-rani'
-                }`}
-              >
-                <span>{cat.icon}</span>
-                <span>{cat.label}</span>
-              </button>
-            ))}
+            <button
+              onClick={onNavigateHome}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
+                currentPage === 'home'
+                  ? 'bg-artisan-navy text-white shadow-2xs'
+                  : 'text-artisan-navy hover:bg-artisan-sand/70 hover:text-artisan-rani'
+              }`}
+            >
+              <Home className="w-3.5 h-3.5" />
+              <span>Home</span>
+            </button>
+            {categories.map((cat) => {
+              const isCatActive = currentPage === 'shop' && activeCategory === cat.value;
+              return (
+                <button
+                  key={cat.value}
+                  onClick={() => handleNavClick(cat.value)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
+                    isCatActive
+                      ? 'bg-artisan-rani text-white shadow-2xs'
+                      : 'text-artisan-navy hover:bg-artisan-sand/70 hover:text-artisan-rani'
+                  }`}
+                >
+                  <span>{cat.icon}</span>
+                  <span>{cat.label}</span>
+                </button>
+              );
+            })}
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
-                document.getElementById('custom-design-section')?.scrollIntoView({ behavior: 'smooth' });
+                onNavigateCustomize();
               }}
-              className="px-3.5 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 bg-artisan-mango/20 text-amber-900 hover:bg-artisan-mango/35 border border-artisan-mango/40"
+              className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 border ${
+                currentPage === 'customize'
+                  ? 'bg-artisan-mango text-artisan-navy border-artisan-mango shadow-2xs'
+                  : 'bg-artisan-mango/20 text-amber-900 hover:bg-artisan-mango/35 border-artisan-mango/40'
+              }`}
             >
               <span>🎨</span>
-              <span>Customize Yours</span>
+              <span>Customize</span>
+            </button>
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onNavigateReels();
+              }}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 border ${
+                currentPage === 'reels'
+                  ? 'bg-artisan-pink text-white border-artisan-pink shadow-2xs'
+                  : 'bg-pink-50 text-artisan-rani hover:bg-pink-100 border-pink-200'
+              }`}
+            >
+              <span>📸</span>
+              <span>Insta Reels</span>
             </button>
           </nav>
         </div>
@@ -324,13 +410,30 @@ export const Navbar: React.FC<NavbarProps> = ({
       {/* Mobile Drawer Menu if active */}
       {mobileMenuOpen && (
         <div className="md:hidden bg-artisan-cream border-t border-artisan-sand px-4 pt-3 pb-6 space-y-2 animate-fadeIn">
-          <p className="text-[10px] font-bold text-artisan-terracotta uppercase tracking-wider mb-2">Explore Categories</p>
+          <button
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onNavigateHome();
+            }}
+            className={`w-full text-left px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between ${
+              currentPage === 'home'
+                ? 'bg-artisan-navy text-white'
+                : 'text-artisan-navy hover:bg-artisan-sand'
+            }`}
+          >
+            <span className="flex items-center gap-2.5">
+              <Home className="w-3.5 h-3.5" />
+              <span>Home Page</span>
+            </span>
+          </button>
+
+          <p className="text-[10px] font-bold text-artisan-terracotta uppercase tracking-wider pt-1 mb-1">Explore Categories</p>
           {categories.map((cat) => (
             <button
               key={cat.value}
               onClick={() => handleNavClick(cat.value)}
               className={`w-full text-left px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-between ${
-                activeCategory === cat.value
+                currentPage === 'shop' && activeCategory === cat.value
                   ? 'bg-artisan-rani text-white'
                   : 'text-artisan-navy hover:bg-artisan-sand'
               }`}
@@ -346,7 +449,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             onClick={() => {
               setMobileMenuOpen(false);
-              document.getElementById('custom-design-section')?.scrollIntoView({ behavior: 'smooth' });
+              onNavigateCustomize();
             }}
             className="w-full text-left px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between bg-artisan-mango/20 text-amber-900 border border-artisan-mango/40"
           >
@@ -355,6 +458,20 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span>Customize Your Own Design</span>
             </span>
             <Sparkles className="w-3.5 h-3.5 text-amber-700" />
+          </button>
+
+          <button
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onNavigateReels();
+            }}
+            className="w-full text-left px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between bg-pink-50 text-artisan-rani border border-pink-200"
+          >
+            <span className="flex items-center gap-2.5">
+              <span>📸</span>
+              <span>Instagram Reels Wall</span>
+            </span>
+            <Sparkles className="w-3.5 h-3.5 text-artisan-rani" />
           </button>
 
           <div className="pt-3 border-t border-artisan-sand/60">

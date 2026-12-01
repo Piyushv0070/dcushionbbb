@@ -221,10 +221,10 @@ export const InstagramVideoWall: React.FC<InstagramVideoWallProps> = ({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-artisan-sand grid grid-cols-1 md:grid-cols-12 max-h-[90vh]"
+            className="bg-white rounded-3xl max-w-3xl w-full overflow-y-auto md:overflow-hidden shadow-2xl border border-artisan-sand grid grid-cols-1 md:grid-cols-12 max-h-[90vh]"
           >
             {/* Left Video / Reel Player */}
-            <div className="md:col-span-6 bg-black relative flex items-center justify-center min-h-[360px] md:min-h-[480px]">
+            <div className="md:col-span-6 bg-black relative flex items-center justify-center min-h-[280px] sm:min-h-[360px] md:min-h-[480px]">
               <button
                 type="button"
                 onClick={() => setActiveReel(null)}

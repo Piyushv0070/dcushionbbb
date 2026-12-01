@@ -6,13 +6,19 @@ import { INSTAGRAM_PROFILE_URL, INSTAGRAM_HANDLE } from '../../data/instagramRee
 
 interface FooterProps {
   onSelectCategory: (cat: CategoryType) => void;
+  onNavigateCustomize: () => void;
+  onNavigateReels: () => void;
+  onNavigateFaq: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onSelectCategory }) => {
+export const Footer: React.FC<FooterProps> = ({
+  onSelectCategory,
+  onNavigateCustomize,
+  onNavigateReels,
+  onNavigateFaq
+}) => {
   const handleCategoryClick = (cat: CategoryType) => {
     onSelectCategory(cat);
-    const el = document.getElementById('catalog-section');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
@@ -135,18 +141,23 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory }) => {
             <p className="text-xs font-bold uppercase tracking-wider text-artisan-mango">Customer Care</p>
             <ul className="space-y-2 text-xs text-slate-300">
               <li>
-                <a href="#custom-design-section" className="hover:text-artisan-pink transition">
+                <button type="button" onClick={onNavigateCustomize} className="hover:text-artisan-pink transition">
                   Custom Design Studio
-                </a>
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={onNavigateReels} className="hover:text-artisan-pink transition">
+                  Instagram Video Wall
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={onNavigateFaq} className="hover:text-artisan-pink transition">
+                  Washing, Fabric Care & FAQs
+                </button>
               </li>
               <li>
                 <a href={`https://wa.me/${WHATSAPP_PHONE_NUMBER}?text=${encodeURIComponent('Hi! I want to track my order dispatch.')}`} target="_blank" rel="noopener noreferrer" className="hover:text-artisan-pink transition">
                   Track Your Dispatch
-                </a>
-              </li>
-              <li>
-                <a href="#catalog-section" className="hover:text-artisan-pink transition">
-                  Washing & Fabric Care
                 </a>
               </li>
               <li>

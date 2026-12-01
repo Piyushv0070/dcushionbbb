@@ -1,6 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { AnnouncementBar, Navbar, Footer } from './components/layout';
-import { CraftMarquee, StitchDivider, WhatsAppWidget } from './components/common';
+import { AnnouncementBar, Navbar, Footer, MobileBottomNav } from './components/layout';
+import {
+  CraftMarquee,
+  HandcraftedBorderStrip,
+  StitchDivider,
+  WebsiteEdgeBorders,
+  WhatsAppWidget
+} from './components/common';
 import {
   HeroSection,
   CategoriesGrid,
@@ -12,33 +18,56 @@ import {
 import {
   ProductCatalog,
   CartDrawer,
-  ProductQuickView,
   WishlistModal,
   CheckoutModal
 } from './components/shop';
+import {
+  ShopPage,
+  ProductDetailPage,
+  CustomizePage,
+  ReelsPage,
+  FaqPage
+} from './pages';
+import { useAppNavigation, buildUrl } from './hooks/useAppNavigation';
 import { PRODUCTS, COUPONS } from './data/products';
-import { CategoryType, Product, CartItem } from './types';
+import { Product, CartItem } from './types';
 
 export const App: React.FC = () => {
-  // Category & Filters
-  const [activeCategory, setActiveCategory] = useState<CategoryType>('all');
-  const [searchQuery, setSearchQuery] = useState<string>('');
+  const {
+    route,
+    navigate,
+    navigateToCategory,
+    navigateToProduct,
+    openOverlay,
+    closeOverlay,
+    goBack
+  } = useAppNavigation();
+
+  const [searchQuery, setSearchQuery] = useState<string>(route.query || '');
+
+  // Keep searchQuery synced when user navigates back/forward across ?q=... URLs
+  useEffect(() => {
+    setSearchQuery(route.query);
+  }, [route.query]);
 
   // Cart State (Initialized with 1 sample 4-Seater sofa cover)
   const [cartItems, setCartItems] = useState<CartItem[]>(() => {
     const saved = localStorage.getItem('exc_cart');
     if (saved) {
-      try { return JSON.parse(saved); } catch (e) { /* ignore */ }
+      try {
+        return JSON.parse(saved);
+      } catch {
+        /* ignore */
+      }
     }
-    // Default sample item matching the user screenshot
     return [
       {
-        product: PRODUCTS[0], // Embroide X Signature Ruffle Sofa Slipcover
+        product: PRODUCTS[0],
         selectedSize: '4 Seater',
         selectedStyle: 'Only Seat',
         selectedHandrest: 'Not Required',
         quantity: 1,
-        unitPrice: 3199 // Exactly 3,199.00 as in the sample!
+        unitPrice: 3199
       }
     ];
   });
@@ -47,7 +76,11 @@ export const App: React.FC = () => {
   const [wishlistIds, setWishlistIds] = useState<string[]>(() => {
     const saved = localStorage.getItem('exc_wishlist');
     if (saved) {
-      try { return JSON.parse(saved); } catch (e) { /* ignore */ }
+      try {
+        return JSON.parse(saved);
+      } catch {
+        /* ignore */
+      }
     }
     return [PRODUCTS[0].id, PRODUCTS[2].id];
   });
@@ -55,13 +88,6 @@ export const App: React.FC = () => {
   // Applied Coupon
   const [appliedCoupon, setAppliedCoupon] = useState<string | null>('FIRST10');
 
-  // Modals / Drawers State
-  const [isCartOpen, setIsCartOpen] = useState(false);
-  const [isWishlistOpen, setIsWishlistOpen] = useState(false);
-  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
-  const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
-
-  // Sync to localStorage
   useEffect(() => {
     localStorage.setItem('exc_cart', JSON.stringify(cartItems));
   }, [cartItems]);
@@ -70,7 +96,7 @@ export const App: React.FC = () => {
     localStorage.setItem('exc_wishlist', JSON.stringify(wishlistIds));
   }, [wishlistIds]);
 
-  // Cart Calculations with unitPrice
+  // Cart Calculations
   const subtotal = cartItems.reduce(
     (acc, item) => acc + (item.unitPrice || item.product.price) * item.quantity,
     0
@@ -92,7 +118,6 @@ export const App: React.FC = () => {
 
   const finalTotal = Math.max(0, subtotal - discount + shippingFee);
 
-  // Cart Handlers supporting Sofa & Bedsheet configurations
   const handleAddToCart = (
     product: Product,
     size: string,
@@ -122,23 +147,22 @@ export const App: React.FC = () => {
         next[existingIdx].quantity += quantityToAdd;
         if (config?.customNote) next[existingIdx].customNote = config.customNote;
         return next;
-      } else {
-        return [
-          ...prev,
-          {
-            product,
-            selectedSize: size,
-            selectedStyle: config?.style,
-            selectedHandrest: config?.handrest,
-            selectedPillowOption: config?.pillowOption,
-            customNote: config?.customNote,
-            quantity: quantityToAdd,
-            unitPrice
-          }
-        ];
       }
+      return [
+        ...prev,
+        {
+          product,
+          selectedSize: size,
+          selectedStyle: config?.style,
+          selectedHandrest: config?.handrest,
+          selectedPillowOption: config?.pillowOption,
+          customNote: config?.customNote,
+          quantity: quantityToAdd,
+          unitPrice
+        }
+      ];
     });
-    setIsCartOpen(true);
+    openOverlay('cart');
   };
 
   const handleUpdateQuantity = (
@@ -187,7 +211,6 @@ export const App: React.FC = () => {
     );
   };
 
-  // Wishlist Handlers
   const handleToggleWishlist = (product: Product) => {
     setWishlistIds((prev) =>
       prev.includes(product.id)
@@ -198,7 +221,6 @@ export const App: React.FC = () => {
 
   const wishlistProducts = PRODUCTS.filter((p) => wishlistIds.includes(p.id));
 
-  // Instant Buy Now
   const handleInstantBuy = (
     product: Product,
     size: string,
@@ -211,144 +233,243 @@ export const App: React.FC = () => {
       quantity: number;
     }
   ) => {
-    handleAddToCart(product, size, config);
-    if (quickViewProduct) setQuickViewProduct(null);
-    setIsCartOpen(false);
-    setIsCheckoutOpen(true);
+    const unitPrice = config?.unitPrice || product.price;
+    const quantityToAdd = config?.quantity || 1;
+    setCartItems((prev) => {
+      const existingIdx = prev.findIndex(
+        (item) =>
+          item.product.id === product.id &&
+          item.selectedSize === size &&
+          item.selectedStyle === config?.style &&
+          item.selectedHandrest === config?.handrest &&
+          item.selectedPillowOption === config?.pillowOption
+      );
+      if (existingIdx > -1) {
+        const next = [...prev];
+        next[existingIdx].quantity += quantityToAdd;
+        if (config?.customNote) next[existingIdx].customNote = config.customNote;
+        return next;
+      }
+      return [
+        ...prev,
+        {
+          product,
+          selectedSize: size,
+          selectedStyle: config?.style,
+          selectedHandrest: config?.handrest,
+          selectedPillowOption: config?.pillowOption,
+          customNote: config?.customNote,
+          quantity: quantityToAdd,
+          unitPrice
+        }
+      ];
+    });
+    openOverlay('checkout');
   };
 
-  const handleOrderSuccess = (orderId: string) => {
-    // Retain order confirmation
+  const handleSearchSubmit = (q: string) => {
+    navigate(buildUrl('/shop', { q }));
   };
 
-  const scrollToCatalog = () => {
-    const el = document.getElementById('catalog-section');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  const handleClearSearch = () => {
+    setSearchQuery('');
+    if (route.page === 'shop') {
+      const basePath = route.category === 'all' ? '/shop' : `/shop/${route.category}`;
+      navigate(basePath, { replace: true, scrollTop: false });
+    }
   };
+
+  const activeProduct =
+    route.page === 'product'
+      ? PRODUCTS.find((p) => p.id === route.productId) || PRODUCTS[0]
+      : null;
 
   return (
-    <div className="min-h-screen flex flex-col bg-transparent text-[#1E242B]">
-      
+    <div className="min-h-screen flex flex-col bg-transparent text-[#1E242B] px-2.5 sm:px-4 md:px-5 pb-14 md:pb-0 relative">
+      {/* Outer Left & Right Handcrafted Block-Print Website Borders */}
+      <WebsiteEdgeBorders />
+
+      {/* Top Hand-Embroidered Website Border */}
+      <HandcraftedBorderStrip variant="embroidery" />
+
       {/* 1. Announcement Bar */}
       <AnnouncementBar />
 
-      {/* 2. Sticky Navbar with Sofa Cover & Bedsheet Navigation */}
+      {/* 2. Sticky Navbar with Page & Category Navigation */}
       <Navbar
         cartCount={cartItems.reduce((acc, i) => acc + i.quantity, 0)}
         wishlistCount={wishlistIds.length}
-        activeCategory={activeCategory}
-        onSelectCategory={setActiveCategory}
-        onOpenCart={() => setIsCartOpen(true)}
-        onOpenWishlist={() => setIsWishlistOpen(true)}
+        currentPage={route.page}
+        activeCategory={route.category}
+        onNavigateHome={() => navigate('/')}
+        onSelectCategory={(cat) => navigateToCategory(cat)}
+        onNavigateCustomize={() => navigate('/customize')}
+        onNavigateReels={() => navigate('/reels')}
+        onOpenCart={() => openOverlay('cart')}
+        onOpenWishlist={() => openOverlay('wishlist')}
         searchQuery={searchQuery}
-        onSearchChange={(q) => {
-          setSearchQuery(q);
-          if (q.trim().length > 0 && activeCategory !== 'all') {
-            setActiveCategory('all');
-          }
-        }}
+        onSearchChange={setSearchQuery}
+        onSearchSubmit={handleSearchSubmit}
         products={PRODUCTS}
-        onQuickView={(p) => setQuickViewProduct(p)}
+        onSelectProduct={(p) => navigateToProduct(p.id)}
       />
 
-      {/* 3. Hero Section with Sofa Cover & Bedsheet showcases */}
+      {/* Pompom Lace Border Under Navigation */}
+      <HandcraftedBorderStrip variant="pompom" className="bg-[#FFF9F2]" />
+
+      {/* 3. Active Page Content */}
       <main className="flex-1">
-        <HeroSection
-          onSelectCategory={setActiveCategory}
-          onExploreClick={scrollToCatalog}
-        />
+        {route.page === 'home' && (
+          <>
+            <HeroSection
+              onSelectCategory={(cat) => navigateToCategory(cat)}
+              onExploreClick={(cat) => navigateToCategory(cat || 'all')}
+            />
 
-        {/* Woven Craft Heritage Marquee */}
-        <CraftMarquee />
+            <CraftMarquee />
 
-        {/* 4. Category Grid (5 Main Categories) */}
-        <CategoriesGrid onSelectCategory={setActiveCategory} />
+            <CategoriesGrid onSelectCategory={(cat) => navigateToCategory(cat)} />
 
-        <StitchDivider label="Handcrafted Small-Batch Boutique" />
+            <StitchDivider label="Handcrafted Small-Batch Boutique" />
 
-        {/* 5. Product Catalog & Filter Boutique */}
-        <ProductCatalog
-          products={PRODUCTS}
-          activeCategory={activeCategory}
-          onSelectCategory={setActiveCategory}
-          wishlistIds={wishlistIds}
-          onToggleWishlist={handleToggleWishlist}
-          onQuickView={(p) => setQuickViewProduct(p)}
-          onAddToCart={handleAddToCart}
-          searchQuery={searchQuery}
-          onClearSearch={() => setSearchQuery('')}
-        />
+            <ProductCatalog
+              products={PRODUCTS}
+              activeCategory="all"
+              onSelectCategory={(cat) => navigateToCategory(cat)}
+              wishlistIds={wishlistIds}
+              onToggleWishlist={handleToggleWishlist}
+              onQuickView={(p) => navigateToProduct(p.id)}
+              onAddToCart={handleAddToCart}
+              searchQuery={searchQuery}
+              onClearSearch={handleClearSearch}
+            />
 
-        {/* 6. Bespoke Custom Design & Requirements Studio */}
-        <CustomDesignStudio />
+            <CustomDesignStudio />
 
-        {/* 7. Customer Reviews & Dopamine Decor Photos */}
-        <CustomerReviews />
+            <CustomerReviews />
 
-        {/* 8. Join Us on Instagram — Product Video Wall */}
-        <InstagramVideoWall
-          products={PRODUCTS}
-          onQuickView={(p) => setQuickViewProduct(p)}
-        />
+            <InstagramVideoWall
+              products={PRODUCTS}
+              onQuickView={(p) => navigateToProduct(p.id)}
+            />
 
-        {/* 9. FAQs */}
-        <FAQSection />
+            <FAQSection />
+          </>
+        )}
+
+        {route.page === 'shop' && (
+          <ShopPage
+            products={PRODUCTS}
+            activeCategory={route.category}
+            onSelectCategory={(cat) => navigateToCategory(cat, searchQuery)}
+            wishlistIds={wishlistIds}
+            onToggleWishlist={handleToggleWishlist}
+            onSelectProduct={(p) => navigateToProduct(p.id)}
+            onAddToCart={handleAddToCart}
+            searchQuery={searchQuery}
+            onClearSearch={handleClearSearch}
+            onBack={goBack}
+            onHome={() => navigate('/')}
+          />
+        )}
+
+        {route.page === 'product' && activeProduct && (
+          <ProductDetailPage
+            product={activeProduct}
+            allProducts={PRODUCTS}
+            onBack={goBack}
+            onHome={() => navigate('/')}
+            onNavigateCategory={(cat) => navigateToCategory(cat)}
+            onNavigateProduct={(id) => navigateToProduct(id)}
+            isWishlisted={wishlistIds.includes(activeProduct.id)}
+            wishlistIds={wishlistIds}
+            onToggleWishlist={handleToggleWishlist}
+            onAddToCart={handleAddToCart}
+            onInstantBuy={handleInstantBuy}
+          />
+        )}
+
+        {route.page === 'customize' && (
+          <CustomizePage onBack={goBack} onHome={() => navigate('/')} />
+        )}
+
+        {route.page === 'reels' && (
+          <ReelsPage
+            products={PRODUCTS}
+            onSelectProduct={(p) => navigateToProduct(p.id)}
+            onBack={goBack}
+            onHome={() => navigate('/')}
+          />
+        )}
+
+        {route.page === 'faq' && (
+          <FaqPage onBack={goBack} onHome={() => navigate('/')} />
+        )}
       </main>
 
-      {/* 10. Footer */}
-      <Footer onSelectCategory={setActiveCategory} />
+      {/* Hand-Embroidered Border Above Footer */}
+      <HandcraftedBorderStrip variant="embroidery" />
+
+      {/* Footer */}
+      <Footer
+        onSelectCategory={(cat) => navigateToCategory(cat)}
+        onNavigateCustomize={() => navigate('/customize')}
+        onNavigateReels={() => navigate('/reels')}
+        onNavigateFaq={() => navigate('/faq')}
+      />
+
+      {/* Bottom Hand-Embroidered Website Edge Border */}
+      <HandcraftedBorderStrip variant="pompom" className="bg-[#231915]" />
 
       {/* Floating Interactive WhatsApp Widget */}
       <WhatsAppWidget />
 
-      {/* Cart Drawer */}
+      {/* Mobile Sticky Bottom Navigation Bar */}
+      <MobileBottomNav
+        currentPage={route.page}
+        cartCount={cartItems.reduce((acc, i) => acc + i.quantity, 0)}
+        onNavigateHome={() => navigate('/')}
+        onNavigateShop={() => navigateToCategory('all')}
+        onNavigateCustomize={() => navigate('/customize')}
+        onNavigateReels={() => navigate('/reels')}
+        onOpenCart={() => openOverlay('cart')}
+      />
+
+      {/* Cart Drawer (Browser Back Button closes drawer) */}
       <CartDrawer
-        isOpen={isCartOpen}
-        onClose={() => setIsCartOpen(false)}
+        isOpen={route.overlay === 'cart'}
+        onClose={closeOverlay}
         items={cartItems}
         onUpdateQuantity={handleUpdateQuantity}
         onRemoveItem={handleRemoveItem}
-        onProceedToCheckout={() => {
-          setIsCartOpen(false);
-          setIsCheckoutOpen(true);
-        }}
+        onProceedToCheckout={() => openOverlay('checkout')}
         appliedCoupon={appliedCoupon}
         onApplyCoupon={(code) => setAppliedCoupon(code)}
         onRemoveCoupon={() => setAppliedCoupon(null)}
       />
 
-      {/* Wishlist Modal */}
+      {/* Wishlist Modal (Browser Back Button closes modal) */}
       <WishlistModal
-        isOpen={isWishlistOpen}
-        onClose={() => setIsWishlistOpen(false)}
+        isOpen={route.overlay === 'wishlist'}
+        onClose={closeOverlay}
         wishlistProducts={wishlistProducts}
         onRemoveFromWishlist={(id) => setWishlistIds((prev) => prev.filter((pId) => pId !== id))}
         onAddToCart={(p, s) => handleAddToCart(p, s)}
       />
 
-      {/* Product Quick View Modal with exact kachchaaam.com options selector */}
-      <ProductQuickView
-        product={quickViewProduct}
-        isOpen={!!quickViewProduct}
-        onClose={() => setQuickViewProduct(null)}
-        onAddToCart={handleAddToCart}
-        isWishlisted={quickViewProduct ? wishlistIds.includes(quickViewProduct.id) : false}
-        onToggleWishlist={handleToggleWishlist}
-        onInstantBuy={handleInstantBuy}
-      />
-
-      {/* Razorpay & WhatsApp Checkout Modal */}
+      {/* Razorpay & WhatsApp Checkout Modal (Browser Back Button closes modal) */}
       <CheckoutModal
-        isOpen={isCheckoutOpen}
-        onClose={() => setIsCheckoutOpen(false)}
+        isOpen={route.overlay === 'checkout'}
+        onClose={closeOverlay}
         items={cartItems}
         subtotal={subtotal}
         discount={discount}
         total={finalTotal}
         appliedCoupon={appliedCoupon}
-        onOrderSuccess={handleOrderSuccess}
+        onOrderSuccess={() => {
+          /* retained on confirmation view */
+        }}
       />
-
     </div>
   );
 };

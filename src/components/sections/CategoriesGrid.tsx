@@ -80,10 +80,6 @@ const CATEGORY_ITEMS: CategoryCardItem[] = [
 export const CategoriesGrid: React.FC<CategoriesGridProps> = ({ onSelectCategory }) => {
   const handleCategoryClick = (cat: CategoryType) => {
     onSelectCategory(cat);
-    const catalogEl = document.getElementById('catalog-section');
-    if (catalogEl) {
-      catalogEl.scrollIntoView({ behavior: 'smooth' });
-    }
   };
 
   return (
