@@ -3,6 +3,7 @@ import { AnnouncementBar, Navbar, Footer, MobileBottomNav } from './components/l
 import {
   CraftMarquee,
   HandcraftedBorderStrip,
+  SplashScreen,
   StitchDivider,
   WebsiteEdgeBorders,
   WhatsAppWidget
@@ -43,6 +44,7 @@ export const App: React.FC = () => {
     goBack
   } = useAppNavigation();
 
+  const [showSplash, setShowSplash] = useState<boolean>(true);
   const [searchQuery, setSearchQuery] = useState<string>(route.query || '');
 
   // Keep searchQuery synced when user navigates back/forward across ?q=... URLs
@@ -286,6 +288,9 @@ export const App: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-transparent text-[#1E242B] px-2.5 sm:px-4 md:px-5 pb-14 md:pb-0 relative">
+      {/* Handcrafted Welcome Splash Screen */}
+      {showSplash && <SplashScreen onComplete={() => setShowSplash(false)} />}
+
       {/* Outer Left & Right Handcrafted Block-Print Website Borders */}
       <WebsiteEdgeBorders />
 
