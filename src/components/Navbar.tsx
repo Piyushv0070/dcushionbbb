@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
-import { ShoppingBag, Heart, Search, Menu, X, MessageCircle, Sparkles } from 'lucide-react';
-import { CategoryType } from '../types';
-import { WHATSAPP_PHONE_NUMBER } from '../utils/whatsapp';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
+import { ShoppingBag, Heart, Search, Menu, X, MessageCircle, Sparkles, ArrowRight } from 'lucide-react';
+import { CategoryType, Product } from '../types';
+import { WHATSAPP_PHONE_NUMBER, formatINR } from '../utils/whatsapp';
+import { matchesProductSearch } from '../utils/search';
 
 interface NavbarProps {
   cartCount: number;
@@ -12,6 +13,8 @@ interface NavbarProps {
   onOpenWishlist: () => void;
   searchQuery: string;
   onSearchChange: (query: string) => void;
+  products: Product[];
+  onQuickView: (product: Product) => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -22,10 +25,35 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenCart,
   onOpenWishlist,
   searchQuery,
-  onSearchChange
+  onSearchChange,
+  products,
+  onQuickView
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showSearchInput, setShowSearchInput] = useState(false);
+  const [isSearchDropdownOpen, setIsSearchDropdownOpen] = useState(false);
+  const searchContainerRef = useRef<HTMLDivElement>(null);
+
+  const searchResults = useMemo(() => {
+    if (!searchQuery.trim()) return [];
+    return products.filter((p) => matchesProductSearch(p, searchQuery));
+  }, [products, searchQuery]);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (searchContainerRef.current && !searchContainerRef.current.contains(e.target as Node)) {
+        setIsSearchDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const scrollToSearchResults = () => {
+    onSelectCategory('all');
+    setIsSearchDropdownOpen(false);
+    document.getElementById('catalog-section')?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   const categories: { label: string; value: CategoryType; icon: string }[] = [
     { label: 'All Creations', value: 'all', icon: '✨' },
@@ -94,37 +122,128 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Right Action Icons: Search, WhatsApp Direct, Wishlist, Bag */}
           <div className="flex items-center space-x-2 sm:space-x-3 shrink-0 ml-auto">
             
-            {/* Search Input / Expandable Bar */}
-            <div className="relative">
+            {/* Search Input / Expandable Bar with Live Results Dropdown */}
+            <div className="relative" ref={searchContainerRef}>
               {showSearchInput ? (
-                <div className="flex items-center bg-artisan-sand/60 rounded-full px-3 py-1.5 border border-artisan-mango/50 shadow-2xs">
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    scrollToSearchResults();
+                  }}
+                  className="flex items-center bg-artisan-sand/60 rounded-full px-3 py-1.5 border border-artisan-mango/50 shadow-2xs"
+                >
                   <Search className="w-3.5 h-3.5 text-artisan-clay mr-2 shrink-0" />
                   <input
                     type="text"
-                    placeholder="Search cushions, bedsheets, sofa covers..."
+                    placeholder="Search cushions, bedsheets, sofa..."
                     value={searchQuery}
-                    onChange={(e) => onSearchChange(e.target.value)}
+                    onFocus={() => setIsSearchDropdownOpen(true)}
+                    onChange={(e) => {
+                      onSearchChange(e.target.value);
+                      setIsSearchDropdownOpen(true);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Escape') {
+                        setIsSearchDropdownOpen(false);
+                        setShowSearchInput(false);
+                      }
+                    }}
                     autoFocus
-                    className="bg-transparent text-xs text-artisan-navy focus:outline-none w-32 sm:w-48 placeholder-artisan-clay/60"
+                    className="bg-transparent text-xs text-artisan-navy focus:outline-none w-36 sm:w-56 placeholder-artisan-clay/60"
                   />
                   <button
+                    type="button"
                     onClick={() => {
                       setShowSearchInput(false);
+                      setIsSearchDropdownOpen(false);
                       onSearchChange('');
                     }}
                     className="text-artisan-clay hover:text-artisan-navy text-xs ml-1"
+                    aria-label="Close search"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
-                </div>
+                </form>
               ) : (
                 <button
-                  onClick={() => setShowSearchInput(true)}
+                  type="button"
+                  onClick={() => {
+                    setShowSearchInput(true);
+                    setIsSearchDropdownOpen(true);
+                  }}
                   className="p-2.5 rounded-full hover:bg-artisan-sand/60 text-artisan-navy transition"
                   title="Search items"
                 >
                   <Search className="w-4 h-4" />
                 </button>
+              )}
+
+              {/* Live Search Results Dropdown */}
+              {showSearchInput && isSearchDropdownOpen && searchQuery.trim().length > 0 && (
+                <div className="absolute right-0 mt-2 w-72 sm:w-96 bg-white rounded-2xl shadow-2xl border border-artisan-sand overflow-hidden z-50">
+                  <div className="px-3.5 py-2 bg-artisan-cream border-b border-artisan-sand flex items-center justify-between text-[11px] font-bold text-artisan-navy">
+                    <span>Matching Creations ({searchResults.length})</span>
+                    {searchResults.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={scrollToSearchResults}
+                        className="text-artisan-rani hover:underline flex items-center gap-1"
+                      >
+                        <span>View in catalog</span>
+                        <ArrowRight className="w-3 h-3" />
+                      </button>
+                    )}
+                  </div>
+
+                  {searchResults.length > 0 ? (
+                    <div className="max-h-72 overflow-y-auto divide-y divide-artisan-sand/50">
+                      {searchResults.slice(0, 6).map((prod) => (
+                        <button
+                          key={prod.id}
+                          type="button"
+                          onClick={() => {
+                            onQuickView(prod);
+                            setIsSearchDropdownOpen(false);
+                          }}
+                          className="w-full text-left p-2.5 hover:bg-artisan-cream/80 transition flex items-center gap-3"
+                        >
+                          <img
+                            src={prod.images[0]}
+                            alt={prod.name}
+                            className="w-11 h-11 rounded-xl object-cover shrink-0 border border-artisan-sand"
+                          />
+                          <div className="flex-1 min-w-0">
+                            <p className="text-xs font-serif font-bold text-artisan-navy truncate">
+                              {prod.name}
+                            </p>
+                            <p className="text-[10px] text-artisan-terracotta truncate">
+                              {prod.craftTechnique}
+                            </p>
+                          </div>
+                          <span className="text-xs font-black text-artisan-rani shrink-0">
+                            {formatINR(prod.price)}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="p-4 text-center space-y-2">
+                      <p className="text-xs font-semibold text-slate-600">
+                        No matches for "{searchQuery.trim()}"
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsSearchDropdownOpen(false);
+                          document.getElementById('custom-design-section')?.scrollIntoView({ behavior: 'smooth' });
+                        }}
+                        className="text-[11px] font-bold text-artisan-rani hover:underline"
+                      >
+                        🎨 Request a custom design in our Bespoke Studio →
+                      </button>
+                    </div>
+                  )}
+                </div>
               )}
             </div>
 
@@ -188,6 +307,16 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <span>{cat.label}</span>
               </button>
             ))}
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
+                document.getElementById('custom-design-section')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="px-3.5 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 bg-artisan-mango/20 text-amber-900 hover:bg-artisan-mango/35 border border-artisan-mango/40"
+            >
+              <span>🎨</span>
+              <span>Customize Yours</span>
+            </button>
           </nav>
         </div>
       </div>
@@ -213,6 +342,20 @@ export const Navbar: React.FC<NavbarProps> = ({
               <Sparkles className="w-3.5 h-3.5 opacity-60" />
             </button>
           ))}
+
+          <button
+            onClick={() => {
+              setMobileMenuOpen(false);
+              document.getElementById('custom-design-section')?.scrollIntoView({ behavior: 'smooth' });
+            }}
+            className="w-full text-left px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between bg-artisan-mango/20 text-amber-900 border border-artisan-mango/40"
+          >
+            <span className="flex items-center gap-2.5">
+              <span>🎨</span>
+              <span>Customize Your Own Design</span>
+            </span>
+            <Sparkles className="w-3.5 h-3.5 text-amber-700" />
+          </button>
 
           <div className="pt-3 border-t border-artisan-sand/60">
             <a

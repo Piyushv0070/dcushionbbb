@@ -22,7 +22,7 @@ export const ArtisanStory: React.FC = () => {
             <span className="text-artisan-rani font-display italic">Cherished in Your Happy Home</span>
           </h2>
           <p className="text-sm text-slate-600 mt-2">
-            Just like <em>kachchaaam.com</em>, we reject mass-produced factory prints. Every cushion, bedsheet, and cover is handcrafted in small artisan clusters across India, providing dignified financial independence to 40+ women.
+            At Embroide X Cushion, we reject mass-produced factory prints. Every cushion, bedsheet, and cover is handcrafted in small artisan clusters across India, providing dignified financial independence to 40+ women.
           </p>
         </div>
 

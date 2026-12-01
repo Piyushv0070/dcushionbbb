@@ -53,7 +53,7 @@ export const ProductQuickView: React.FC<ProductQuickViewProps> = ({
   // Config State
   const [selectedImage, setSelectedImage] = useState<string>(product.images[0]);
   const [selectedSize, setSelectedSize] = useState<string>(() => {
-    if (isSofaCover) return '4 Seater'; // Default to 4 Seater like in kachchaaam.com screenshot
+    if (isSofaCover) return '4 Seater'; // Default to 4 Seater
     return product.sizes[0] || 'Standard';
   });
 
@@ -182,7 +182,7 @@ export const ProductQuickView: React.FC<ProductQuickViewProps> = ({
           </div>
         </div>
 
-        {/* Right Column: Exact kachchaaam.com Options Selector */}
+        {/* Right Column: Interactive Options Selector */}
         <div className="md:w-1/2 p-6 overflow-y-auto max-h-[88vh] space-y-4">
           
           {/* Header & Title */}
@@ -196,7 +196,7 @@ export const ProductQuickView: React.FC<ProductQuickViewProps> = ({
               </p>
             )}
 
-            {/* Rating Stars (5 Golden Stars like kachchaaam.com screenshot) */}
+            {/* Rating Stars */}
             <div className="flex items-center gap-1 mt-1 text-amber-400">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="w-4 h-4 fill-amber-400" />
@@ -377,7 +377,7 @@ export const ProductQuickView: React.FC<ProductQuickViewProps> = ({
             />
           </div>
 
-          {/* 6. EXACT kachchaaam.com ACTION BUTTONS */}
+          {/* 6. ACTION BUTTONS */}
           <div className="space-y-2.5 pt-2">
             
             {/* ADD TO CART (Exact Black Button with Shopping Cart Icon) */}

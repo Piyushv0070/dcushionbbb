@@ -2,13 +2,13 @@ import { Product } from '../types';
 import { SOFA_SIZES, SOFA_STYLES, SOFA_HANDRESTS, BEDSHEET_SIZES, BEDSHEET_STYLES, BEDSHEET_PILLOW_OPTIONS } from '../utils/pricing';
 
 export const PRODUCTS: Product[] = [
-  // SOFA COVERS (As requested from kachchaaam.com sample)
+  // SOFA COVERS
   {
     id: 'sofa-01',
-    name: 'Kachcha Aam Signature Ruffle Sofa Slipcover',
-    hindiName: 'कच्चा आम रफ़ल सोफा कवर',
+    name: 'Embroide X Signature Ruffle Sofa Slipcover',
+    hindiName: 'एम्ब्रॉइड एक्स रफ़ल सोफा कवर',
     category: 'sofa-cover',
-    price: 1199, // Base price for 1 Seater; 4 Seater = 3199.00 exactly as in screenshot!
+    price: 1199, // Base price for 1 Seater; 4 Seater = 3199.00
     originalPrice: 4499,
     rating: 5.0,
     reviewCount: 184,
@@ -17,14 +17,14 @@ export const PRODUCTS: Product[] = [
       'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=1000&auto=format&fit=crop',
       'https://images.unsplash.com/photo-1616046229478-9901c5536a45?q=80&w=1000&auto=format&fit=crop'
     ],
-    description: 'Transform your couch into a statement dopamine masterpiece! Handcrafted in small batches with romantic multi-tier gathered cotton ruffles, anti-slip tuck-in flaps, and optional handrest sleeves. Exactly as seen on kachchaaam.com.',
+    description: 'Transform your couch into a statement dopamine masterpiece! Handcrafted in small batches by Embroide X Cushion artisans with romantic multi-tier gathered cotton ruffles, anti-slip tuck-in flaps, and optional handrest sleeves.',
     craftTechnique: 'Gathered Cotton Ruffle Craft with Kantha Accent Piping',
     fabric: 'Pre-washed Heavy Slub Cotton (Breathable, Non-Skid & Machine Washable)',
     sizes: SOFA_SIZES,
     availableStyles: SOFA_STYLES,
     availableHandrests: SOFA_HANDRESTS,
     dimensions: 'Custom tailored to sofa configuration',
-    colors: ['Kachcha Aam Yellow', 'Rani Pink', 'Sage Green', 'Natural Oatmeal'],
+    colors: ['Raw Mango Yellow', 'Rani Pink', 'Sage Green', 'Natural Oatmeal'],
     features: [
       'Tailored for 1 Seater all the way to 3+2+1+1 Sectionals',
       'Available in Only Seat, Combined, or Separate Back & Seat styles',
@@ -186,8 +186,8 @@ export const PRODUCTS: Product[] = [
   // CUSHION COVERS
   {
     id: 'cush-01',
-    name: 'Kachcha Aam Dhani Pompom Cushion Cover',
-    hindiName: 'कच्चा आम धानी तकिया',
+    name: 'Dhani Raw Mango Pompom Cushion Cover',
+    hindiName: 'धानी आम पॉमपॉम तकिया',
     category: 'cushion',
     price: 699,
     originalPrice: 999,

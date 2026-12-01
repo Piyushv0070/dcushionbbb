@@ -4,8 +4,7 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { CategoriesGrid } from './components/CategoriesGrid';
 import { ProductCatalog } from './components/ProductCatalog';
-import { CustomOrderBanner } from './components/CustomOrderBanner';
-import { ArtisanStory } from './components/ArtisanStory';
+import { CustomDesignStudio } from './components/CustomDesignStudio';
 import { CustomerReviews } from './components/CustomerReviews';
 import { FAQSection } from './components/FAQSection';
 import { Footer } from './components/Footer';
@@ -22,7 +21,7 @@ export const App: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<CategoryType>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  // Cart State (Initialized with 1 sample 4-Seater sofa cover as in kachchaaam.com screenshot)
+  // Cart State (Initialized with 1 sample 4-Seater sofa cover)
   const [cartItems, setCartItems] = useState<CartItem[]>(() => {
     const saved = localStorage.getItem('exc_cart');
     if (saved) {
@@ -239,7 +238,14 @@ export const App: React.FC = () => {
         onOpenCart={() => setIsCartOpen(true)}
         onOpenWishlist={() => setIsWishlistOpen(true)}
         searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
+        onSearchChange={(q) => {
+          setSearchQuery(q);
+          if (q.trim().length > 0 && activeCategory !== 'all') {
+            setActiveCategory('all');
+          }
+        }}
+        products={PRODUCTS}
+        onQuickView={(p) => setQuickViewProduct(p)}
       />
 
       {/* 3. Hero Section with Sofa Cover & Bedsheet showcases */}
@@ -262,18 +268,16 @@ export const App: React.FC = () => {
           onQuickView={(p) => setQuickViewProduct(p)}
           onAddToCart={handleAddToCart}
           searchQuery={searchQuery}
+          onClearSearch={() => setSearchQuery('')}
         />
 
-        {/* 6. Bespoke Custom Monogram & Size Banner */}
-        <CustomOrderBanner />
+        {/* 6. Bespoke Custom Design & Requirements Studio */}
+        <CustomDesignStudio />
 
-        {/* 7. Artisan Stories & Women Empowerment */}
-        <ArtisanStory />
-
-        {/* 8. Customer Reviews & Dopamine Decor Photos */}
+        {/* 7. Customer Reviews & Dopamine Decor Photos */}
         <CustomerReviews />
 
-        {/* 9. FAQs */}
+        {/* 8. FAQs */}
         <FAQSection />
       </main>
 

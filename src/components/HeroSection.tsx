@@ -32,7 +32,7 @@ const HERO_SLIDES: HeroSlide[] = [
     badge: 'Signature Dopamine Decor 🛋️',
     title: 'Dress Your Couch in',
     highlight: 'Romantic Cotton Ruffles',
-    tagline: 'Customized for 1-Seater up to 3+2+1+1 Sectionals. Choose Only Seat, Combined Back, or Separate styles with optional matching handrest wraps. Exactly like kachchaaam.com.',
+    tagline: 'Customized for 1-Seater up to 3+2+1+1 Sectionals. Choose Only Seat, Combined Back, or Separate styles with optional matching handrest wraps — handcrafted in joyful small batches.',
     priceTag: 'From ₹1,199',
     image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=1000&auto=format&fit=crop',
     artisanQuote: 'Tailored to your exact sofa seater configuration',

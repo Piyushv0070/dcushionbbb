@@ -1,12 +1,12 @@
 # Embroide X Cushion 🧵✨
 
-> Handcrafted soft furnishings boutique inspired by the joyful dopamine decor aesthetic of [kachchaaam.com](http://kachchaaam.com/). Featuring small-batch pure cotton sofa covers, handcrafted bedsheets, pompom cushion covers, dining table covers, and quilted fridge organizers with WhatsApp ordering and Razorpay payment gateway integration.
+> Handcrafted soft furnishings boutique by **Embroide X Cushion**. Featuring small-batch pure cotton sofa covers, handcrafted bedsheets, pompom cushion covers, dining table covers, and quilted fridge organizers with WhatsApp ordering and Razorpay payment gateway integration.
 
 ---
 
 ## 🌟 Highlights & Features
 
-- **Exact Sofa & Bedsheet Configurator (kachchaaam.com Style)**:
+- **Interactive Sofa & Bedsheet Configurator**:
   - **Sofa Covers**: Configure by Seater (`1 Seater` to `3+2+1+1 Seater`), Style (`Only Seat`, `Seat and Back Combined`, `Seat and Back Separate`), and Handrests (`Not Required`, `Required`) with real-time price calculation (e.g. ₹3,199 for 4-Seater).
   - **Handcrafted Bedsheets**: Select dimensions (`Single`, `Queen`, `King`, `Super King`), fit style (`Flat Sheet`, `Fitted Elastic 8"`, `Fitted Elastic 12"`), and matching pillow covers.
 - **WhatsApp Order Integration**:

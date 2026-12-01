@@ -1,5 +1,5 @@
 import React from 'react';
-import { MessageCircle, Heart, ShieldCheck, Truck, RefreshCw, Sparkles, Send } from 'lucide-react';
+import { MessageCircle, Heart, ShieldCheck, Truck, Send } from 'lucide-react';
 import { CategoryType } from '../types';
 import { WHATSAPP_PHONE_NUMBER } from '../utils/whatsapp';
 
@@ -18,8 +18,8 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory }) => {
     <footer className="bg-artisan-navy text-white pt-16 pb-12 border-t-4 border-artisan-rani">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Top 4 Guarantees Bar */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pb-12 border-b border-white/10 text-center sm:text-left">
+        {/* Top 3 Guarantees Bar */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pb-12 border-b border-white/10 text-center sm:text-left">
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-3">
             <div className="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center text-artisan-mango shrink-0">
               <Truck className="w-5 h-5" />
@@ -49,16 +49,6 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory }) => {
               <p className="text-xs text-slate-400 mt-0.5">Instant UPI, Cards & WhatsApp booking</p>
             </div>
           </div>
-
-          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center text-amber-300 shrink-0">
-              <RefreshCw className="w-5 h-5" />
-            </div>
-            <div>
-              <h4 className="font-serif font-bold text-sm">Easy Exchanges</h4>
-              <p className="text-xs text-slate-400 mt-0.5">Hassle-free support directly on WhatsApp</p>
-            </div>
-          </div>
         </div>
 
         {/* Main Footer Links & About */}
@@ -76,7 +66,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory }) => {
             </div>
 
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md">
-              Inspired by the soulful dopamine decor aesthetics of <em>kachchaaam.com</em>, Embroide X Cushion brings handcrafted warmth, oversized wool pompoms, Bengal Kantha stitches, and Lucknowi chikankari directly from rural craftswomen to your joyful home.
+              At Embroide X Cushion, we celebrate soulful Indian craftsmanship — bringing handcrafted warmth, oversized wool pompoms, Bengal Kantha stitches, and Lucknowi chikankari directly from skilled rural craftswomen to your joyful home.
             </p>
 
             <div className="pt-2">
@@ -134,8 +124,8 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory }) => {
             <p className="text-xs font-bold uppercase tracking-wider text-artisan-mango">Customer Care</p>
             <ul className="space-y-2 text-xs text-slate-300">
               <li>
-                <a href={`https://wa.me/${WHATSAPP_PHONE_NUMBER}?text=${encodeURIComponent('Hi! I want custom size cushion stitching.')}`} target="_blank" rel="noopener noreferrer" className="hover:text-artisan-pink transition">
-                  Custom Size Request
+                <a href="#custom-design-section" className="hover:text-artisan-pink transition">
+                  Custom Design Studio
                 </a>
               </li>
               <li>

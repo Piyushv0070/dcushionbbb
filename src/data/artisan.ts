@@ -18,9 +18,9 @@ export const TESTIMONIALS: Review[] = [
     city: 'Bandra, Mumbai',
     rating: 5,
     date: '2 days ago',
-    productName: 'Kachcha Aam Dhani Pompom Cushion Cover',
+    productName: 'Dhani Raw Mango Pompom Cushion Cover',
     reviewTitle: 'Instant dopamine in my living room!',
-    comment: 'The pompoms are huge, fluffy and so well stitched! It gives complete Kachcha Aam vibrant dopamine vibes. My guests literally touch them every time they sit on the sofa. Ordered 2 more sets on WhatsApp within 10 minutes!',
+    comment: 'The pompoms are huge, fluffy and so well stitched! It gives complete Embroide X Cushion vibrant dopamine vibes. My guests literally touch them every time they sit on the sofa. Ordered 2 more sets on WhatsApp within 10 minutes!',
     verifiedBuyer: true,
     userImage: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop'
   },

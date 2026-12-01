@@ -1,7 +1,8 @@
 import React, { useState, useMemo } from 'react';
-import { SlidersHorizontal, RotateCcw, Sparkles } from 'lucide-react';
+import { SlidersHorizontal, RotateCcw, Sparkles, Search, X } from 'lucide-react';
 import { CategoryType, Product } from '../types';
 import { ProductCard } from './ProductCard';
+import { matchesProductSearch } from '../utils/search';
 
 interface ProductCatalogProps {
   products: Product[];
@@ -23,6 +24,7 @@ interface ProductCatalogProps {
     }
   ) => void;
   searchQuery: string;
+  onClearSearch?: () => void;
 }
 
 export const ProductCatalog: React.FC<ProductCatalogProps> = ({
@@ -33,7 +35,8 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
   onToggleWishlist,
   onQuickView,
   onAddToCart,
-  searchQuery
+  searchQuery,
+  onClearSearch
 }) => {
   const [selectedCraft, setSelectedCraft] = useState<string>('all');
   const [sortBy, setSortBy] = useState<'featured' | 'price-low' | 'price-high' | 'rating'>('featured');
@@ -56,15 +59,8 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
         return false;
       }
       // Search query
-      if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase();
-        const matchesName = item.name.toLowerCase().includes(q);
-        const matchesCraft = item.craftTechnique.toLowerCase().includes(q);
-        const matchesDesc = item.description.toLowerCase().includes(q);
-        const matchesArtisan = item.artisanName.toLowerCase().includes(q);
-        if (!matchesName && !matchesCraft && !matchesDesc && !matchesArtisan) {
-          return false;
-        }
+      if (!matchesProductSearch(item, searchQuery)) {
+        return false;
       }
       // Craft style
       if (selectedCraft !== 'all') {
@@ -105,6 +101,7 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
     setSelectedCraft('all');
     setMaxPrice(5000);
     setSortBy('featured');
+    if (onClearSearch) onClearSearch();
   };
 
   return (
@@ -182,7 +179,7 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
           ))}
 
           {/* Reset Button if filtered */}
-          {(selectedCraft !== 'all' || activeCategory !== 'all' || maxPrice < 5000) && (
+          {(selectedCraft !== 'all' || activeCategory !== 'all' || maxPrice < 5000 || searchQuery.trim() !== '') && (
             <button
               onClick={handleResetFilters}
               className="ml-auto text-xs text-artisan-rani hover:underline flex items-center gap-1 font-bold"
@@ -193,6 +190,28 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
           )}
         </div>
       </div>
+
+      {/* Active Search Banner */}
+      {searchQuery.trim() && (
+        <div className="mb-6 flex items-center justify-between bg-artisan-mango/15 border border-artisan-mango/40 px-4 py-2.5 rounded-2xl text-xs">
+          <div className="flex items-center gap-2 text-artisan-navy">
+            <Search className="w-3.5 h-3.5 text-artisan-rani" />
+            <span>
+              Showing <strong>{filteredProducts.length}</strong> result{filteredProducts.length === 1 ? '' : 's'} for{' '}
+              <span className="font-bold text-artisan-rani">"{searchQuery.trim()}"</span>
+            </span>
+          </div>
+          {onClearSearch && (
+            <button
+              onClick={onClearSearch}
+              className="flex items-center gap-1 text-artisan-navy hover:text-artisan-rani font-bold"
+            >
+              <X className="w-3.5 h-3.5" />
+              <span>Clear</span>
+            </button>
+          )}
+        </div>
+      )}
 
       {/* Product Grid */}
       {filteredProducts.length > 0 ? (
